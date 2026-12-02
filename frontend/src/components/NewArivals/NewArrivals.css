@@ -1,0 +1,433 @@
+    /* ==========================================================
+   NewArrivals – Ayila’s Collections
+   Mobile-first.
+   Mobile:  320–480px  (base: 2 columns)
+   Tablet:  481–768px  (2 columns, larger spacing)
+   Desktop: 769px+     (4 columns)
+   ========================================================== */
+
+.arrivals {
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  padding: 56px 0 64px;
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.arrivals *,
+.arrivals *::before,
+.arrivals *::after {
+  box-sizing: border-box;
+}
+
+.arrivals__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Heading ---------- */
+
+.arrivals__header {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.arrivals__title {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.625rem, 6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.arrivals__subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #5c5c5c;
+}
+
+/* ---------- Grid ---------- */
+
+.arrivals__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arrivals__item {
+  min-width: 0; /* prevents grid blow-out and horizontal scroll */
+}
+
+/* ---------- Card ---------- */
+
+.arrival-card {
+  position: relative; /* anchors the stretched link */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.arrival-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #efefef; /* shown only if an image is missing */
+}
+
+.arrival-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.arrival-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 5px 10px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------- Wishlist button ---------- */
+
+.arrival-card__wish {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2; /* above the stretched link */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  color: #000000;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.arrival-card__wish::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.arrival-card__wish:hover {
+  transform: scale(1.08);
+}
+
+.arrival-card__wish:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Body ---------- */
+
+.arrival-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 14px;
+}
+
+.arrival-card__name {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Stretched link: its ::after covers the whole card */
+.arrival-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.arrival-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.arrival-card__link:focus-visible {
+  outline: none;
+}
+
+.arrival-card__link:focus-visible::after {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.arrival-card__price {
+  margin: 0 0 14px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* ---------- Sizes ---------- */
+
+.arrival-card__sizes {
+  position: relative;
+  z-index: 2; /* above the stretched link */
+  margin-bottom: 14px;
+}
+
+.arrival-card__sizes-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: #5c5c5c;
+}
+
+.arrival-card__size-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.arrival-card__size {
+  height: 34px;
+  padding: 0;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.arrival-card__size:hover:not(:disabled) {
+  border-color: #000000;
+}
+
+.arrival-card__size--selected,
+.arrival-card__size--selected:hover:not(:disabled) {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.arrival-card__size:disabled {
+  color: #b3b3b3;
+  border-color: #eeeeee;
+  background: #fafafa;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.arrival-card__error {
+  position: relative;
+  z-index: 2;
+  margin: -4px 0 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Add to cart ---------- */
+
+.arrival-card__cart {
+  position: relative;
+  z-index: 2; /* above the stretched link */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: auto;
+  padding: 0 12px;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.arrival-card__cart:hover,
+.arrival-card__cart--added {
+  background: #ffffff;
+  color: #000000;
+}
+
+.arrival-card__cart:active {
+  transform: scale(0.98);
+}
+
+/* Visible keyboard focus for all card buttons */
+.arrival-card__wish:focus-visible,
+.arrival-card__size:focus-visible,
+.arrival-card__cart:focus-visible,
+.arrivals__view-all:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.arrival-card__sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Hover zoom only on devices that can really hover */
+@media (hover: hover) {
+  .arrival-card:hover .arrival-card__image {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- View All ---------- */
+
+.arrivals__footer {
+  margin-top: 44px;
+  text-align: center;
+}
+
+.arrivals__view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 36px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.arrivals__view-all:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* ---------- Tablet (481px – 768px) ---------- */
+
+@media (min-width: 481px) {
+  .arrivals {
+    padding: 72px 0 80px;
+  }
+
+  .arrivals__inner {
+    padding: 0 32px;
+  }
+
+  .arrivals__header {
+    margin-bottom: 40px;
+  }
+
+  .arrivals__subtitle {
+    font-size: 1rem;
+  }
+
+  .arrivals__grid {
+    gap: 40px 20px;
+  }
+
+  .arrival-card__name,
+  .arrival-card__price {
+    font-size: 1rem;
+  }
+
+  .arrival-card__size-list {
+    gap: 8px;
+  }
+
+  .arrival-card__cart {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Desktop (769px and above) ---------- */
+
+@media (min-width: 769px) {
+  .arrivals {
+    padding: 96px 0 104px;
+  }
+
+  .arrivals__inner {
+    padding: 0 48px;
+  }
+
+  .arrivals__header {
+    margin-bottom: 56px;
+  }
+
+  .arrivals__title {
+    font-size: 2.75rem;
+  }
+
+  .arrivals__subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .arrivals__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px 28px;
+  }
+
+  .arrival-card__body {
+    padding-top: 18px;
+  }
+
+  .arrivals__footer {
+    margin-top: 56px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-card__image,
+  .arrival-card__wish,
+  .arrival-card__size,
+  .arrival-card__cart,
+  .arrivals__view-all {
+    transition: none;
+  }
+
+  .arrival-card:hover .arrival-card__image {
+    transform: none;
+  }
+}

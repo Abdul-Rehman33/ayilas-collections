@@ -1,0 +1,235 @@
+/* ==========================================================
+   FeaturedCategories – Ayila’s Collections
+   Mobile-first.
+   Mobile:  320–480px  (base: 2 columns)
+   Tablet:  481–768px  (2 columns, larger spacing)
+   Desktop: 769px+     (4 columns)
+   ========================================================== */
+
+.categories {
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  padding: 56px 0 64px;
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.categories *,
+.categories *::before,
+.categories *::after {
+  box-sizing: border-box;
+}
+
+.categories__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Heading ---------- */
+
+.categories__header {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.categories__title {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.625rem, 6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.categories__subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #5c5c5c;
+}
+
+/* ---------- Grid ---------- */
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories__item {
+  min-width: 0; /* prevents grid blow-out and horizontal scroll */
+}
+
+/* ---------- Card ---------- */
+
+.category-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.category-card:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.category-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #efefef; /* shown only if an image is missing */
+}
+
+.category-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.category-card__body {
+  padding-top: 14px;
+}
+
+.category-card__name {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.category-card__link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Underline: always visible, slides to full width on hover */
+.category-card__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #000000;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects only on devices that can really hover (not touch screens) */
+@media (hover: hover) {
+  .category-card:hover .category-card__image {
+    transform: scale(1.06);
+  }
+
+  .category-card:hover .category-card__link::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Keyboard focus gets the same feedback as hover */
+.category-card:focus-visible .category-card__image {
+  transform: scale(1.06);
+}
+
+.category-card:focus-visible .category-card__link::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Tablet (481px – 768px) ---------- */
+
+@media (min-width: 481px) {
+  .categories {
+    padding: 72px 0 80px;
+  }
+
+  .categories__inner {
+    padding: 0 32px;
+  }
+
+  .categories__header {
+    margin-bottom: 40px;
+  }
+
+  .categories__subtitle {
+    font-size: 1rem;
+  }
+
+  .categories__grid {
+    gap: 32px 20px;
+  }
+
+  .category-card__name {
+    font-size: 1.125rem;
+  }
+
+  .category-card__link {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Desktop (769px and above) ---------- */
+
+@media (min-width: 769px) {
+  .categories {
+    padding: 96px 0 104px;
+  }
+
+  .categories__inner {
+    padding: 0 48px;
+  }
+
+  .categories__header {
+    margin-bottom: 56px;
+  }
+
+  .categories__title {
+    font-size: 2.75rem;
+  }
+
+  .categories__subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .categories__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 28px;
+  }
+
+  .category-card__body {
+    padding-top: 18px;
+  }
+
+  .category-card__name {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card__image,
+  .category-card__link::after {
+    transition: none;
+  }
+
+  .category-card:hover .category-card__image,
+  .category-card:focus-visible .category-card__image {
+    transform: none;
+  }
+}
