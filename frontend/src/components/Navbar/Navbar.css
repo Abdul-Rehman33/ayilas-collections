@@ -105,12 +105,6 @@
   gap: 2px;
 }
 
-/* Hidden on mobile/tablet; shown on desktop */
-.navbar__search--desktop,
-.navbar__action--desktop {
-  display: none;
-}
-
 /* ---------- Icon buttons ---------- */
 
 .navbar__icon-btn {
@@ -217,7 +211,8 @@
 }
 
 .navbar__search-input:focus-visible {
-  outline: none; /* border change acts as the focus indicator */
+  outline: none;
+  /* border change acts as the focus indicator */
 }
 
 .navbar__search-input::-webkit-search-cancel-button {
@@ -229,6 +224,12 @@
   padding: 0 12px 12px;
   max-width: 1440px;
   margin: 0 auto;
+}
+
+/* Hidden on mobile/tablet; shown on desktop (after .navbar__icon-btn & .navbar__search) */
+.navbar__search--desktop,
+.navbar__action--desktop {
+  display: none;
 }
 
 /* ---------- Slide-out drawer (mobile/tablet) ---------- */
@@ -263,7 +264,8 @@
   background: var(--nb-bg);
   border-right: 1px solid var(--nb-border);
   transform: translateX(-100%);
-  visibility: hidden; /* removes closed drawer from tab order */
+  visibility: hidden;
+  /* removes closed drawer from tab order */
   transition: transform 0.3s var(--nb-ease), visibility 0s linear 0.3s;
 }
 
@@ -480,6 +482,7 @@
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+
   .navbar *,
   .navbar *::before,
   .navbar *::after {
