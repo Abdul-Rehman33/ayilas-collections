@@ -185,7 +185,7 @@
 }
 
 .arrival-card__price {
-  margin: 0 0 14px;
+  margin: 0 0 6px;
   font-size: 0.9375rem;
   font-weight: 700;
 }
@@ -193,62 +193,13 @@
 /* ---------- Sizes ---------- */
 
 .arrival-card__sizes {
-  position: relative;
-  z-index: 2; /* above the stretched link */
-  margin-bottom: 14px;
+  margin: 0 0 16px;
 }
 
 .arrival-card__sizes-label {
   display: block;
-  margin-bottom: 8px;
-  font-size: 0.75rem;
-  color: #5c5c5c;
-}
-
-.arrival-card__size-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.arrival-card__size {
-  height: 34px;
-  padding: 0;
-  background: #ffffff;
-  color: #000000;
-  border: 1px solid #d6d6d6;
-  border-radius: 4px;
-  font: inherit;
   font-size: 0.8125rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.arrival-card__size:hover:not(:disabled) {
-  border-color: #000000;
-}
-
-.arrival-card__size--selected,
-.arrival-card__size--selected:hover:not(:disabled) {
-  background: #000000;
-  color: #ffffff;
-  border-color: #000000;
-}
-
-.arrival-card__size:disabled {
-  color: #b3b3b3;
-  border-color: #eeeeee;
-  background: #fafafa;
-  text-decoration: line-through;
-  cursor: not-allowed;
-}
-
-.arrival-card__error {
-  position: relative;
-  z-index: 2;
-  margin: -4px 0 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  color: #5c5c5c;
 }
 
 /* ---------- Add to cart ---------- */
@@ -289,7 +240,6 @@
 
 /* Visible keyboard focus for all card buttons */
 .arrival-card__wish:focus-visible,
-.arrival-card__size:focus-visible,
 .arrival-card__cart:focus-visible,
 .arrivals__view-all:focus-visible {
   outline: 2px solid #000000;
@@ -370,10 +320,6 @@
     font-size: 1rem;
   }
 
-  .arrival-card__size-list {
-    gap: 8px;
-  }
-
   .arrival-card__cart {
     font-size: 0.875rem;
   }
@@ -421,7 +367,6 @@
 @media (prefers-reduced-motion: reduce) {
   .arrival-card__image,
   .arrival-card__wish,
-  .arrival-card__size,
   .arrival-card__cart,
   .arrivals__view-all {
     transition: none;

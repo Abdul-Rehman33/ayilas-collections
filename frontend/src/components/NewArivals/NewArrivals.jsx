@@ -22,8 +22,6 @@ import "./NewArrivals.css";
 
    Put sample images in: public/images/products/
 ------------------------------------------------------------------- */
-const ALL_SIZES = [5, 6, 7, 8, 9, 10, 11, 12];
-
 const SAMPLE_PRODUCTS = [
   {
     _id: "p1",
@@ -76,10 +74,8 @@ const formatPrice = (value) => `PKR ${Number(value).toLocaleString("en-US")}`;
    we never nest a button inside a link (which is invalid HTML).
 ------------------------------------------------------------------- */
 function ProductCard({ product, isFavorite, onToggleWishlist, onAddToCart }) {
-  const { _id, slug, name, price, image, alt, sizes, isNew } = product;
+  const { slug, name, price, image, alt, isNew } = product;
 
-  const [selectedSize, setSelectedSize] = useState(null);
-  const [sizeError, setSizeError] = useState(false);
   const [added, setAdded] = useState(false);
 
   // Reset the "Added" confirmation after 1.8s; cleanup prevents leaks.
@@ -89,21 +85,10 @@ function ProductCard({ product, isFavorite, onToggleWishlist, onAddToCart }) {
     return () => clearTimeout(id);
   }, [added]);
 
-  const handleSelectSize = (size) => {
-    setSelectedSize(size);
-    setSizeError(false);
-  };
-
   const handleAddToCart = () => {
-    if (!selectedSize) {
-      setSizeError(true);
-      return;
-    }
-    onAddToCart?.(product, selectedSize);
+    onAddToCart?.(product);
     setAdded(true);
   };
-
-  const sizeLabelId = `sizes-label-${_id}`;
 
   return (
     <li className="arrivals__item">
@@ -145,38 +130,9 @@ function ProductCard({ product, isFavorite, onToggleWishlist, onAddToCart }) {
           </h3>
           <p className="arrival-card__price">{formatPrice(price)}</p>
 
-          <div className="arrival-card__sizes" role="group" aria-labelledby={sizeLabelId}>
-            <span id={sizeLabelId} className="arrival-card__sizes-label">
-              Sizes (years)
-            </span>
-            <div className="arrival-card__size-list">
-              {ALL_SIZES.map((size) => {
-                const available = sizes.includes(size);
-                const selected = selectedSize === size;
-                return (
-                  <button
-                    key={size}
-                    type="button"
-                    className={`arrival-card__size${
-                      selected ? " arrival-card__size--selected" : ""
-                    }`}
-                    disabled={!available}
-                    aria-pressed={selected}
-                    aria-label={`Size ${size} years${available ? "" : ", unavailable"}`}
-                    onClick={() => handleSelectSize(size)}
-                  >
-                    {size}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {sizeError && (
-            <p className="arrival-card__error" role="alert">
-              Please select a size.
-            </p>
-          )}
+          <p className="arrival-card__sizes">
+            <span className="arrival-card__sizes-label">Sizes (5 - 12)</span>
+          </p>
 
           <button
             type="button"
@@ -209,7 +165,7 @@ function ProductCard({ product, isFavorite, onToggleWishlist, onAddToCart }) {
 /**
  * NewArrivals
  * @param {Array}    products         – product objects (see shape above)
- * @param {function} onAddToCart      – (product, size) => void
+ * @param {function} onAddToCart      – (product) => void
  * @param {function} onToggleWishlist – (product, isNowFavorite) => void
  */
 function NewArrivals({

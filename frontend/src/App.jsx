@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, useSearchParams } from "react-router-dom"
 import Navbar from "./components/Navbar/Navbar";
 import HeroSlider from "./components/HeroSlider/HeroSlider";
 import FeaturedCategories from "./components/FeaturedCategories/FeaturedCategories";
-import NewArrivals from "./components/NewArrivals/NewArrivals";
+import NewArrivals from "./components/NewArivals/NewArrivals";
 
 /* Temporary placeholder – jab real pages ban jayein to inko replace kar dena */
 function Placeholder({ title, subtitle }) {
@@ -46,7 +46,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar cartCount={cartCount} />
+      <Navbar cartCount={4} />
 
       <main>
         <Routes>
