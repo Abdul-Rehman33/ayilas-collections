@@ -1,0 +1,222 @@
+/* ==========================================================
+   WhyChooseUs – Ayila’s Collections
+   Mobile-first.
+   Mobile:  320–480px  (stacked, icon beside text)
+   Tablet:  481–768px  (2 columns)
+   Desktop: 769px+     (4 columns)
+   ========================================================== */
+
+.why {
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  padding: 56px 0 64px;
+  border-top: 1px solid #e6e6e6; /* separates it from the white section above */
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.why *,
+.why *::before,
+.why *::after {
+  box-sizing: border-box;
+}
+
+.why__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Heading ---------- */
+
+.why__header {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.why__title {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.625rem, 6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.why__subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #5c5c5c;
+}
+
+/* ---------- Grid ---------- */
+
+.why__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* stacked on mobile */
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Card (mobile: icon left, text right) ---------- */
+
+.why__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0; /* prevents grid blow-out and horizontal scroll */
+  padding: 20px;
+  background: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.why__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.why__text {
+  min-width: 0;
+}
+
+.why__card-title {
+  margin: 2px 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.why__card-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #5c5c5c;
+}
+
+/* Subtle hover only on devices that can really hover */
+@media (hover: hover) {
+  .why__item:hover {
+    background: #ffffff;
+    border-color: #000000;
+    transform: translateY(-4px);
+  }
+
+  .why__item:hover .why__icon {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+}
+
+/* ---------- Tablet (481px – 768px): 2 columns ---------- */
+
+@media (min-width: 481px) {
+  .why {
+    padding: 72px 0 80px;
+  }
+
+  .why__inner {
+    padding: 0 32px;
+  }
+
+  .why__header {
+    margin-bottom: 40px;
+  }
+
+  .why__subtitle {
+    font-size: 1rem;
+  }
+
+  .why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .why__item {
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 24px;
+  }
+
+  .why__card-title {
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+
+  .why__card-desc {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Desktop (769px and above): 4 columns ---------- */
+
+@media (min-width: 769px) {
+  .why {
+    padding: 96px 0 104px;
+  }
+
+  .why__inner {
+    padding: 0 48px;
+  }
+
+  .why__header {
+    margin-bottom: 56px;
+  }
+
+  .why__title {
+    font-size: 2.75rem;
+  }
+
+  .why__subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .why__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .why__item {
+    padding: 36px 28px;
+  }
+
+  .why__icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .why__card-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .why__item,
+  .why__icon {
+    transition: none;
+  }
+
+  .why__item:hover {
+    transform: none;
+  }
+}
