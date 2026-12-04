@@ -8,8 +8,8 @@ const BRAND_NAME = "Ayila’s Collections";
 const NAV_LINKS = [
   { label: "Home", to: "/", end: true },
   { label: "Shop", to: "/shop" },
-  { label: "Boys", to: "/boys" },
-  { label: "Girls", to: "/girls" },
+  { label: "Boys", to: "/shop?category=boys" },
+  { label: "Girls", to: "/shop?category=girls" },
   { label: "New Arrivals", to: "/new-arrivals" },
 ];
 
@@ -53,7 +53,7 @@ function Navbar({ cartCount = 0, onSearch }) {
   const [query, setQuery] = useState("");
 
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -126,10 +126,27 @@ function Navbar({ cartCount = 0, onSearch }) {
   };
 
   const displayCount = cartCount > 99 ? "99+" : cartCount;
-  const navLinkClass = ({ isActive }) =>
-    `navbar__link${isActive ? " navbar__link--active" : ""}`;
-  const drawerLinkClass = ({ isActive }) =>
-    `navbar__drawer-link${isActive ? " navbar__drawer-link--active" : ""}`;
+  const activeCategory = new URLSearchParams(search).get("category");
+  const isNavItemActive = (to) => {
+    if (to === "/shop") {
+      return (
+        pathname === "/shop" &&
+        activeCategory !== "boys" &&
+        activeCategory !== "girls"
+      );
+    }
+    if (to === "/shop?category=boys") {
+      return pathname === "/shop" && activeCategory === "boys";
+    }
+    if (to === "/shop?category=girls") {
+      return pathname === "/shop" && activeCategory === "girls";
+    }
+    return pathname === to;
+  };
+  const navLinkClass = (to) =>
+    `navbar__link${isNavItemActive(to) ? " navbar__link--active" : ""}`;
+  const drawerLinkClass = (to) =>
+    `navbar__drawer-link${isNavItemActive(to) ? " navbar__drawer-link--active" : ""}`;
 
   return (
     <header className="navbar">
@@ -157,7 +174,12 @@ function Navbar({ cartCount = 0, onSearch }) {
           <ul className="navbar__list">
             {NAV_LINKS.map(({ label, to, end }) => (
               <li key={to}>
-                <NavLink to={to} end={end} className={navLinkClass}>
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={() => navLinkClass(to)}
+                  aria-current={isNavItemActive(to) ? "page" : undefined}
+                >
                   {label}
                 </NavLink>
               </li>
@@ -252,7 +274,8 @@ function Navbar({ cartCount = 0, onSearch }) {
                 <NavLink
                   to={to}
                   end={end}
-                  className={drawerLinkClass}
+                  className={() => drawerLinkClass(to)}
+                  aria-current={isNavItemActive(to) ? "page" : undefined}
                   onClick={() => closeMenu()}
                 >
                   {label}
